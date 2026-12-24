@@ -1,1 +1,83 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | VPSL</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>VPSL | Teacher</h2>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="#classrooms">Classrooms</a>
+        <a href="#assignments">Assignments</a>
+        <a href="#submissions">Submissions</a>
+    </nav>
+</header>
+
+<section class="dashboard">
+    <h1>Teacher Dashboard</h1>
+    <p>Welcome! Manage your science classes and practical activities.</p>
+
+    <div class="subject-container">
+
+        <div class="subject" id="classrooms">
+            <h3>My Classrooms</h3>
+            <p>Create classrooms and manage your students.</p>
+            <button onclick="alert('Classroom management coming soon!')">
+                Manage Classrooms
+            </button>
+        </div>
+
+        <div class="subject" id="assignments">
+            <h3>Assignments</h3>
+            <p>Give students experiments to perform.</p>
+            <button onclick="alert('Assignment system coming soon!')">
+                Create Assignment
+            </button>
+        </div>
+
+        <div class="subject" id="submissions">
+            <h3>Student Submissions</h3>
+            <p>Check completed experiments and student work.</p>
+            <button onclick="alert('Submissions coming soon!')">
+                View Submissions
+            </button>
+        </div>
+
+        <div class="subject">
+            <h3>Marks and Reports</h3>
+            <p>Evaluate students and monitor their progress.</p>
+            <button onclick="alert('Marking system coming soon!')">
+                View Marks
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Science AI Tutor -->
+<div class="ai-chat" id="aiChat">
+    <h3>Science AI Tutor</h3>
+    <div class="chat-messages" id="chatMessages">
+        <p>Hello Teacher! How can I help you with science teaching?</p>
+    </div>
+    <input type="text" id="aiQuestion"
+           placeholder="Ask a science question...">
+    <button onclick="sendQuestion()">Send</button>
+</div>
+
+<button class="ai-button" onclick="toggleAI()">
+    <span>Ask AI</span>
+</button>
+
+<script src="../script.js"></script>
+
+</body>
+</html>
+
