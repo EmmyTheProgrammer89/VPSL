@@ -6,78 +6,458 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teacher Dashboard | VPSL</title>
     <link rel="stylesheet" href="../style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #243247;
+        }
+
+        header {
+            background: #12345a;
+            color: white;
+            padding: 18px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #f5c542;
+        }
+
+        .dashboard {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h1 {
+            color: #12345a;
+            margin-top: 0;
+        }
+
+        .overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .overview-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            border-left: 5px solid #1675c1;
+        }
+
+        .overview-card h3 {
+            margin: 0 0 10px;
+        }
+
+        .overview-card p {
+            font-size: 25px;
+            font-weight: bold;
+            color: #1675c1;
+            margin: 0;
+        }
+
+        .dashboard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            scroll-margin-top: 20px;
+        }
+
+        .dashboard-section h2 {
+            color: #12345a;
+            margin-top: 0;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #ccd4df;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            background: #1675c1;
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #10558f;
+        }
+
+        .item {
+            background: #eef4fb;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .item h3 {
+            color: #12345a;
+            margin-top: 0;
+        }
+
+        .code {
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #1675c1;
+        }
+
+        .small-button {
+            margin: 5px 5px 5px 0;
+            padding: 8px 12px;
+        }
+
+        .danger {
+            background: #c0392b;
+        }
+
+        .danger:hover {
+            background: #922b21;
+        }
+
+        .message {
+            margin: 10px 0;
+            color: #167447;
+        }
+
+        .empty {
+            color: #687789;
+            font-style: italic;
+        }
+
+        footer {
+            background: #12345a;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .ai-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            border-radius: 30px;
+            z-index: 100;
+        }
+
+        .ai-chat {
+            display: none;
+            position: fixed;
+            right: 20px;
+            bottom: 85px;
+            width: min(350px, calc(100% - 40px));
+            height: 400px;
+            background: white;
+            border: 1px solid #ccd4df;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px #0002;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .ai-chat.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-header {
+            background: #12345a;
+            color: white;
+            padding: 15px;
+        }
+
+        .ai-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .ai-input {
+            padding: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .ai-input input {
+            margin: 0 0 8px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .dashboard {
+                width: 94%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-    <h2>VPSL | Teacher</h2>
+    <h2>VPSL Teacher Dashboard</h2>
+
     <nav>
         <a href="../index.html">Home</a>
+        <a href="#overview">Dashboard</a>
         <a href="#classrooms">Classrooms</a>
         <a href="#assignments">Assignments</a>
         <a href="#submissions">Submissions</a>
+        <a href="#reports">Reports</a>
     </nav>
 </header>
 
-<section class="dashboard">
-    <h1>Teacher Dashboard</h1>
-    <p>Welcome! Manage your science classes and practical activities.</p>
+<main class="dashboard">
 
-    <div class="subject-container">
+    <section class="welcome">
+        <h1>Welcome, Teacher!</h1>
+        <p>
+            Manage your science classrooms, assign virtual experiments,
+            monitor student progress and support practical science learning.
+        </p>
+    </section>
 
-        <div class="subject" id="classrooms">
-            <h3>My Classrooms</h3>
-            <p>Create classrooms and manage your students.</p>
-            <button onclick="alert('Classroom management coming soon!')">
-                Manage Classrooms
-            </button>
+    <!-- DASHBOARD OVERVIEW -->
+    <section id="overview">
+        <h2>Dashboard Overview</h2>
+
+        <div class="overview">
+            <div class="overview-card">
+                <h3>My Classrooms</h3>
+                <p id="classroomCount">0</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Total Students</h3>
+                <p id="studentCount">0</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Assignments</h3>
+                <p id="assignmentCount">0</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Submissions</h3>
+                <p id="submissionCount">0</p>
+            </div>
         </div>
+    </section>
 
-        <div class="subject" id="assignments">
-            <h3>Assignments</h3>
-            <p>Give students experiments to perform.</p>
-            <button onclick="alert('Assignment system coming soon!')">
-                Create Assignment
-            </button>
+    <!-- CLASSROOM MANAGEMENT -->
+    <section class="dashboard-section" id="classrooms">
+        <h2>My Classrooms</h2>
+        <p>Create a classroom and share its unique code with students.</p>
+
+        <form id="createClassForm">
+            <label for="className">Classroom Name</label>
+            <input
+                type="text"
+                id="className"
+                placeholder="Example: S4 Biology"
+                required
+            >
+
+            <label for="classSubject">Subject</label>
+            <select id="classSubject" required>
+                <option value="">Select subject</option>
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+            </select>
+
+            <button type="submit">Create Classroom</button>
+        </form>
+
+        <p id="classMessage" class="message"></p>
+
+        <h3>Created Classrooms</h3>
+        <div id="teacherClassrooms">
+            <p class="empty">No classrooms created yet.</p>
         </div>
+    </section>
 
-        <div class="subject" id="submissions">
-            <h3>Student Submissions</h3>
-            <p>Check completed experiments and student work.</p>
-            <button onclick="alert('Submissions coming soon!')">
-                View Submissions
-            </button>
+    <!-- ASSIGNMENT MANAGEMENT -->
+    <section class="dashboard-section" id="assignments">
+        <h2>Assignment Management</h2>
+        <p>Create an experiment assignment for one of your classrooms.</p>
+
+        <form id="assignmentForm">
+            <label for="assignmentClass">Select Classroom</label>
+            <select id="assignmentClass" required>
+                <option value="">Select a classroom</option>
+            </select>
+
+            <label for="experimentSubject">Experiment Subject</label>
+            <select id="experimentSubject" required>
+                <option value="">Select subject</option>
+                <option value="Biology">Biology</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Physics">Physics</option>
+            </select>
+
+            <label for="experimentTitle">Experiment Title</label>
+            <input
+                type="text"
+                id="experimentTitle"
+                placeholder="Example: Observing Plant Cells"
+                required
+            >
+
+            <label for="assignmentInstructions">Instructions</label>
+            <textarea
+                id="assignmentInstructions"
+                placeholder="Write instructions for your students..."
+                required
+            ></textarea>
+
+            <label for="assignmentDeadline">Deadline</label>
+            <input type="date" id="assignmentDeadline" required>
+
+            <button type="submit">Create Assignment</button>
+        </form>
+
+        <p id="assignmentMessage" class="message"></p>
+
+        <h3>Created Assignments</h3>
+        <div id="teacherAssignments">
+            <p class="empty">No assignments created yet.</p>
         </div>
+    </section>
 
-        <div class="subject">
-            <h3>Marks and Reports</h3>
-            <p>Evaluate students and monitor their progress.</p>
-            <button onclick="alert('Marking system coming soon!')">
-                View Marks
-            </button>
+    <!-- STUDENT SUBMISSIONS -->
+    <section class="dashboard-section" id="submissions">
+        <h2>Student Submissions</h2>
+        <p>Check the work submitted by students.</p>
+
+        <div id="studentSubmissions">
+            <p class="empty">No submissions available yet.</p>
         </div>
+    </section>
 
-    </div>
-</section>
+    <!-- MARKS AND REPORTS -->
+    <section class="dashboard-section" id="reports">
+        <h2>Marks and Reports</h2>
+        <p>Review student performance and experiment results.</p>
 
-<!-- Science AI Tutor -->
+        <div id="teacherReports">
+            <p class="empty">Student reports will appear here.</p>
+        </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="dashboard-section" id="announcements">
+        <h2>Class Announcements</h2>
+
+        <form id="announcementForm">
+            <label for="announcementClass">Select Classroom</label>
+            <select id="announcementClass" required>
+                <option value="">Select a classroom</option>
+            </select>
+
+            <label for="announcementText">Announcement</label>
+            <textarea
+                id="announcementText"
+                placeholder="Write an announcement..."
+                required
+            ></textarea>
+
+            <button type="submit">Publish Announcement</button>
+        </form>
+
+        <div id="teacherAnnouncements"></div>
+    </section>
+
+</main>
+
+<!-- AI TUTOR -->
+<button class="ai-button" onclick="toggleAI()">
+    Ask AI Tutor
+</button>
+
 <div class="ai-chat" id="aiChat">
-    <h3>Science AI Tutor</h3>
-    <div class="chat-messages" id="chatMessages">
+    <div class="ai-header">
+        <strong>VPSL AI Tutor</strong>
+        <button onclick="toggleAI()" style="float:right;padding:4px 9px;">
+            X
+        </button>
+    </div>
+
+    <div class="ai-messages" id="chatMessages">
         <p>Hello Teacher! How can I help you with science teaching?</p>
     </div>
-    <input type="text" id="aiQuestion"
-           placeholder="Ask a science question...">
-    <button onclick="sendQuestion()">Send</button>
+
+    <div class="ai-input">
+        <input
+            type="text"
+            id="aiQuestion"
+            placeholder="Ask a science question..."
+        >
+        <button onclick="sendQuestion()">Send</button>
+    </div>
 </div>
 
-<button class="ai-button" onclick="toggleAI()">
-    <span>Ask AI</span>
-</button>
+<footer>
+    <p>Virtual Portable Science Laboratory (VPSL)</p>
+    <p>Making Science Practical and Accessible.</p>
+</footer>
 
 <script src="../script.js"></script>
 
 </body>
 </html>
-
