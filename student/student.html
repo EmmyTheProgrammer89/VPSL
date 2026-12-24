@@ -5,88 +5,373 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Dashboard | VPSL</title>
+
     <link rel="stylesheet" href="../style.css">
 </head>
-
 <body>
-
 <header>
-    <h2>VPSL | Student</h2>
-
+    <h2>VPSL Student Dashboard</h2>
     <nav>
         <a href="../index.html">Home</a>
         <a href="#classroom">My Classroom</a>
-        <a href="#experiments">Experiments</a>
+        <a href="#assignments">Assignments</a>
+        <a href="#laboratory">Virtual Lab</a>
+        <a href="#notebook">Notebook</a>
         <a href="#marks">My Marks</a>
     </nav>
 </header>
 
-<section class="dashboard">
+<main class="dashboard">
 
-    <h1>Student Dashboard</h1>
-    <p>Welcome! Learn science through virtual experiments.</p>
+    <!-- WELCOME -->
+    <section class="welcome">
+        <h1>Welcome, Student!</h1>
+        <p>
+            Welcome to your Virtual Portable Science Laboratory.
+            Learn science, perform virtual experiments, complete assignments
+            and improve your scientific knowledge.
+        </p>
+        <p id="studentWelcome">Start exploring your science classroom!</p>
+    </section>
 
-    <div class="subject-container">
+    <!-- OVERVIEW -->
+    <section>
+        <h2>My Learning Overview</h2>
 
-        <div class="subject" id="classroom">
-            <h3>My Classroom</h3>
-            <p>Access your classes and teacher announcements.</p>
-            <button>Open Classroom</button>
+        <div class="overview">
+
+            <div class="overview-card">
+                <h3>My Classrooms</h3>
+                <p id="myClassCount">0</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Assignments</h3>
+                <p id="myAssignmentCount">0</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>Completed</h3>
+                <p id="completedCount">0</p>
+            </div>
+
+            <div class="overview-card">
+                <h3>My Marks</h3>
+                <p id="myAverage">--</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CLASSROOM -->
+    <section class="dashboard-section" id="classroom">
+
+        <h2>My Classroom</h2>
+
+        <p>
+            Enter your teacher's classroom code to join a science classroom.
+        </p>
+
+        <form id="joinClassForm">
+
+            <label for="studentName">Your Full Name</label>
+            <input
+                type="text"
+                id="studentName"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="classCode">Classroom Code</label>
+            <input
+                type="text"
+                id="classCode"
+                placeholder="Example: VPSL-ABCDE"
+                required
+            >
+
+            <button type="submit">Join Classroom</button>
+
+        </form>
+
+        <p id="joinMessage" class="message"></p>
+
+        <h3>My Joined Classrooms</h3>
+
+        <div id="studentClassrooms">
+            <p class="empty">You have not joined any classroom yet.</p>
         </div>
 
-        <div class="subject" id="experiments">
-            <h3>Assigned Experiments</h3>
-            <p>Find experiments assigned by your teachers.</p>
-            <button>View Assignments</button>
+    </section>
+
+    <!-- ANNOUNCEMENTS -->
+    <section class="dashboard-section" id="announcements">
+
+        <h2>Teacher Announcements</h2>
+
+        <p>Check important information shared by your teachers.</p>
+
+        <div id="studentAnnouncements">
+            <p class="empty">No announcements available yet.</p>
         </div>
 
-        <div class="subject">
-            <h3>Virtual Laboratory</h3>
-            <p>Explore Biology, Chemistry and Physics experiments.</p>
-            <button>Enter Laboratory</button>
+    </section>
+
+    <!-- ASSIGNMENTS -->
+    <section class="dashboard-section" id="assignments">
+
+        <h2>My Assigned Experiments</h2>
+
+        <p>
+            These are the experiments assigned to you by your teachers.
+        </p>
+
+        <div id="studentAssignments">
+            <p class="empty">No assignments available yet.</p>
         </div>
 
-        <div class="subject" id="marks">
-            <h3>My Marks</h3>
-            <p>Check your experiment results and teacher feedback.</p>
-            <button>View Results</button>
+    </section>
+
+    <!-- VIRTUAL LABORATORY -->
+    <section class="dashboard-section" id="laboratory">
+
+        <h2>Virtual Science Laboratory</h2>
+
+        <p>
+            Explore experiments in Biology, Chemistry and Physics.
+            Select a subject to start learning.
+        </p>
+
+        <div class="item">
+            <h3>Biology Laboratory</h3>
+            <p>
+                Explore cells, human body systems, plants, animals
+                and biological experiments.
+            </p>
+            <button onclick="openSubjectLab('Biology')">
+                Enter Biology Lab
+            </button>
         </div>
 
-        <div class="subject">
-            <h3>My Notebook</h3>
-            <p>Keep your experiment observations and science notes.</p>
-            <button>Open Notebook</button>
+        <div class="item">
+            <h3>Chemistry Laboratory</h3>
+            <p>
+                Explore chemical reactions, acids, bases,
+                elements and chemical experiments.
+            </p>
+            <button onclick="openSubjectLab('Chemistry')">
+                Enter Chemistry Lab
+            </button>
         </div>
 
-        <div class="subject">
-            <h3>Practice Questions</h3>
-            <p>Test your knowledge in Biology, Chemistry and Physics.</p>
-            <button>Start Practising</button>
+        <div class="item">
+            <h3>Physics Laboratory</h3>
+            <p>
+                Explore electricity, light, mirrors, forces,
+                motion and other physics experiments.
+            </p>
+            <button onclick="openSubjectLab('Physics')">
+                Enter Physics Lab
+            </button>
         </div>
 
-    </div>
-</section>
+    </section>
 
-<!-- Science AI Tutor -->
+    <!-- SUBMIT EXPERIMENT -->
+    <section class="dashboard-section" id="submit">
+
+        <h2>Submit My Experiment</h2>
+
+        <p>
+            Submit your observations and conclusions after completing
+            an assigned experiment.
+        </p>
+
+        <form id="submissionForm">
+
+            <label for="submissionAssignment">
+                Select Assignment
+            </label>
+
+            <select id="submissionAssignment" required>
+                <option value="">Select an assignment</option>
+            </select>
+
+            <label for="observations">My Observations</label>
+
+            <textarea
+                id="observations"
+                placeholder="Write what you observed during the experiment..."
+                required
+            ></textarea>
+
+            <label for="conclusion">My Conclusion</label>
+
+            <textarea
+                id="conclusion"
+                placeholder="Explain what you learned from the experiment..."
+                required
+            ></textarea>
+
+            <button type="submit">Submit Experiment</button>
+
+        </form>
+
+        <p id="submissionMessage" class="message"></p>
+
+    </section>
+
+    <!-- SUBMISSION HISTORY -->
+    <section class="dashboard-section" id="history">
+
+        <h2>My Submission History</h2>
+
+        <div id="submissionHistory">
+            <p class="empty">You have not submitted any experiments yet.</p>
+        </div>
+
+    </section>
+
+    <!-- NOTEBOOK -->
+    <section class="dashboard-section" id="notebook">
+
+        <h2>My Science Notebook</h2>
+
+        <p>
+            Write and save important scientific notes from your lessons
+            and experiments.
+        </p>
+
+        <form id="notebookForm">
+
+            <label for="noteTitle">Note Title</label>
+
+            <input
+                type="text"
+                id="noteTitle"
+                placeholder="Enter note title"
+                required
+            >
+
+            <label for="noteContent">Your Notes</label>
+
+            <textarea
+                id="noteContent"
+                placeholder="Write your scientific notes here..."
+                required
+            ></textarea>
+
+            <button type="submit">Save Note</button>
+
+        </form>
+
+        <h3>Saved Notes</h3>
+
+        <div id="savedNotes">
+            <p class="empty">No notes saved yet.</p>
+        </div>
+
+    </section>
+
+    <!-- MARKS -->
+    <section class="dashboard-section" id="marks">
+
+        <h2>My Marks and Feedback</h2>
+
+        <p>
+            View marks and feedback given by your teachers.
+        </p>
+
+        <div id="studentMarks">
+            <p class="empty">No marks available yet.</p>
+        </div>
+
+    </section>
+
+    <!-- PRACTICE -->
+    <section class="dashboard-section" id="practice">
+
+        <h2>Practice Questions</h2>
+
+        <p>
+            Improve your knowledge by practising Biology,
+            Chemistry and Physics questions.
+        </p>
+
+        <div class="item">
+            <h3>Biology Practice</h3>
+            <p>Test your understanding of living organisms and life processes.</p>
+            <button onclick="openPractice('Biology')">
+                Start Biology Practice
+            </button>
+        </div>
+
+        <div class="item">
+            <h3>Chemistry Practice</h3>
+            <p>Practise chemical reactions, elements and compounds.</p>
+            <button onclick="openPractice('Chemistry')">
+                Start Chemistry Practice
+            </button>
+        </div>
+
+        <div class="item">
+            <h3>Physics Practice</h3>
+            <p>Test your knowledge of physics concepts and principles.</p>
+            <button onclick="openPractice('Physics')">
+                Start Physics Practice
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- AI TUTOR BUTTON -->
+<button class="ai-button" onclick="toggleAI()">
+    Ask AI Tutor
+</button>
+
+<!-- AI TUTOR CHAT -->
 <div class="ai-chat" id="aiChat">
-    <h3>Science AI Tutor</h3>
 
-    <div class="chat-messages" id="chatMessages">
-        <p>Hello! Ask me anything about Biology, Chemistry or Physics.</p>
+    <div class="ai-header">
+        <strong>VPSL AI Tutor</strong>
+
+        <button
+            onclick="toggleAI()"
+            style="float:right;padding:4px 9px;"
+        >
+            X
+        </button>
     </div>
 
-    <input type="text" id="aiQuestion"
-           placeholder="Ask a science question...">
+    <div class="ai-messages" id="chatMessages">
+        <p>
+            Hello! I am your VPSL AI Tutor.
+            Ask me any Biology, Chemistry or Physics question.
+        </p>
+    </div>
 
-    <button onclick="sendQuestion()">Send</button>
+    <div class="ai-input">
+
+        <input
+            type="text"
+            id="aiQuestion"
+            placeholder="Ask your science question..."
+        >
+
+        <button onclick="sendQuestion()">Send</button>
+
+    </div>
+
 </div>
 
-<button class="ai-button" onclick="toggleAI()">
-    <span>Ask AI</span>
-</button>
+<footer>
+    <p>Virtual Portable Science Laboratory (VPSL)</p>
+    <p>Making Science Practical and Accessible.</p>
+</footer>
 
 <script src="../script.js"></script>
 
 </body>
 </html>
-
