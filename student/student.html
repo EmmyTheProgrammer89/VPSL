@@ -1,1 +1,92 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | VPSL</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>VPSL | Student</h2>
+
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="#classroom">My Classroom</a>
+        <a href="#experiments">Experiments</a>
+        <a href="#marks">My Marks</a>
+    </nav>
+</header>
+
+<section class="dashboard">
+
+    <h1>Student Dashboard</h1>
+    <p>Welcome! Learn science through virtual experiments.</p>
+
+    <div class="subject-container">
+
+        <div class="subject" id="classroom">
+            <h3>My Classroom</h3>
+            <p>Access your classes and teacher announcements.</p>
+            <button>Open Classroom</button>
+        </div>
+
+        <div class="subject" id="experiments">
+            <h3>Assigned Experiments</h3>
+            <p>Find experiments assigned by your teachers.</p>
+            <button>View Assignments</button>
+        </div>
+
+        <div class="subject">
+            <h3>Virtual Laboratory</h3>
+            <p>Explore Biology, Chemistry and Physics experiments.</p>
+            <button>Enter Laboratory</button>
+        </div>
+
+        <div class="subject" id="marks">
+            <h3>My Marks</h3>
+            <p>Check your experiment results and teacher feedback.</p>
+            <button>View Results</button>
+        </div>
+
+        <div class="subject">
+            <h3>My Notebook</h3>
+            <p>Keep your experiment observations and science notes.</p>
+            <button>Open Notebook</button>
+        </div>
+
+        <div class="subject">
+            <h3>Practice Questions</h3>
+            <p>Test your knowledge in Biology, Chemistry and Physics.</p>
+            <button>Start Practising</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- Science AI Tutor -->
+<div class="ai-chat" id="aiChat">
+    <h3>Science AI Tutor</h3>
+
+    <div class="chat-messages" id="chatMessages">
+        <p>Hello! Ask me anything about Biology, Chemistry or Physics.</p>
+    </div>
+
+    <input type="text" id="aiQuestion"
+           placeholder="Ask a science question...">
+
+    <button onclick="sendQuestion()">Send</button>
+</div>
+
+<button class="ai-button" onclick="toggleAI()">
+    <span>Ask AI</span>
+</button>
+
+<script src="../script.js"></script>
+
+</body>
+</html>
+
