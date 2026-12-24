@@ -1,1 +1,117 @@
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fb;
+    color: #25344a;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: #12345a;
+    color: white;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin: 5px;
+}
+
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background-color: #dceafa;
+}
+
+.hero h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 13px;
+    width: 300px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+button {
+    padding: 13px 20px;
+    background-color: #1675c1;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.subjects {
+    padding: 50px 5%;
+    text-align: center;
+}
+
+.subject-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.subject {
+    flex: 1;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.subject h3 {
+    margin-bottom: 15px;
+}
+
+.subject p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.how-to, #about, .ai-tutor {
+    padding: 45px 8%;
+    text-align: center;
+}
+
+.how-to p {
+    margin: 15px;
+}
+
+.ai-tutor {
+    background-color: #dceafa;
+}
+
+.ai-tutor p {
+    margin: 20px;
+}
+
+footer {
+    background-color: #12345a;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
