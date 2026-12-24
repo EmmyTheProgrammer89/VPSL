@@ -115,3 +115,118 @@ footer {
     text-align: center;
 }
 
+/* Dashboard */
+
+.dashboard {
+    padding: 50px 5%;
+}
+
+.dashboard h1 {
+    margin-bottom: 12px;
+}
+
+.dashboard > p {
+    margin-bottom: 30px;
+    color: #667085;
+}
+
+.subject-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.subject {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #ddd;
+}
+
+.subject h3 {
+    margin-bottom: 15px;
+}
+
+.subject p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Science AI Tutor */
+
+.ai-button {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: #12345a;
+    color: white;
+    padding: 17px 23px;
+    border-radius: 30px;
+    z-index: 1000;
+    box-shadow: 0 3px 12px #888;
+}
+
+.ai-chat {
+    display: none;
+    position: fixed;
+    bottom: 90px;
+    right: 25px;
+    width: 320px;
+    max-width: calc(100vw - 40px);
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px #aaa;
+    z-index: 999;
+}
+
+.ai-chat.active {
+    display: block;
+}
+
+.ai-chat h3 {
+    color: #12345a;
+    margin-bottom: 15px;
+}
+
+.chat-messages {
+    height: 180px;
+    overflow-y: auto;
+    padding: 10px;
+    background: #f4f7fb;
+    margin-bottom: 12px;
+    border-radius: 8px;
+}
+
+.chat-messages p {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.ai-chat input {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .subject-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+}
+
