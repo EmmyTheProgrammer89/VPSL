@@ -1,3 +1,21 @@
+```css
+/* =====================================
+   VPSL - MAIN WEBSITE STYLESHEET
+===================================== */
+
+:root {
+    --primary: #087f8c;
+    --primary-dark: #05616b;
+    --secondary: #102a43;
+    --background: #f4f8fb;
+    --white: #ffffff;
+    --text: #243b53;
+    --muted: #627d98;
+    --border: #d9e2ec;
+    --success: #16865c;
+    --danger: #d64545;
+    --shadow: 0 8px 25px rgba(16, 42, 67, 0.08);
+}
 
 * {
     margin: 0;
@@ -5,228 +23,942 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f7fb;
-    color: #25344a;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 5%;
-    background-color: #12345a;
-    color: white;
-}
-
-nav a {
-    color: white;
+a {
     text-decoration: none;
-    margin: 10px;
+    color: inherit;
 }
 
-header a {
-    color: white;
-    text-decoration: none;
-    margin: 5px;
-}
-
-.hero {
-    text-align: center;
-    padding: 90px 20px;
-    background-color: #dceafa;
-}
-
-.hero h1 {
-    font-size: 36px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    margin-bottom: 25px;
-}
-
-input {
-    padding: 13px;
-    width: 300px;
-    border: 1px solid #aaa;
-    border-radius: 5px;
+button,
+input,
+select,
+textarea {
+    font: inherit;
 }
 
 button {
-    padding: 13px 20px;
-    background-color: #1675c1;
-    color: white;
-    border: none;
-    border-radius: 5px;
     cursor: pointer;
 }
 
-.subjects {
-    padding: 50px 5%;
-    text-align: center;
+img {
+    max-width: 100%;
 }
 
-.subject-container {
+/* =====================================
+   HEADER AND NAVIGATION
+===================================== */
+
+.main-header {
+    width: 100%;
+    min-height: 80px;
+    padding: 15px 6%;
+    background: var(--white);
     display: flex;
-    gap: 20px;
-    margin-top: 30px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-.subject {
-    flex: 1;
-    padding: 30px;
-    background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #ddd;
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
-.subject h3 {
-    margin-bottom: 15px;
+.logo-icon {
+    font-size: 35px;
 }
 
-.subject p {
-    margin-bottom: 20px;
-    line-height: 1.6;
+.logo h2 {
+    color: var(--primary);
+    font-size: 24px;
 }
 
-.how-to, #about, .ai-tutor {
-    padding: 45px 8%;
+.logo small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--primary);
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-light {
+    background: var(--white);
+    color: var(--primary);
+}
+
+/* =====================================
+   HOMEPAGE HERO
+===================================== */
+
+.hero {
+    min-height: 570px;
+    padding: 75px 8%;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+    background: linear-gradient(120deg, #e8f8f8, #f4f8fb);
+}
+
+.hero-label,
+.section-heading span,
+.about-content > span {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    color: var(--secondary);
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--primary);
+}
+
+.hero-content > p {
+    max-width: 590px;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 45px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+}
+
+.hero-stats h3 {
+    color: var(--primary);
+    font-size: 23px;
+}
+
+.hero-stats p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.science-circle {
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid #d1eeee;
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.science-circle > span:first-child {
+    font-size: 110px;
+}
+
+.floating-icon {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+}
+
+.icon-one {
+    top: 0;
+    right: 30px;
+}
+
+.icon-two {
+    bottom: 20px;
+    right: -10px;
+}
+
+.icon-three {
+    bottom: 0;
+    left: 25px;
+}
+
+.icon-four {
+    top: 40px;
+    left: -10px;
+}
+
+/* =====================================
+   GENERAL SECTIONS
+===================================== */
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-heading {
     text-align: center;
+    margin-bottom: 45px;
 }
 
-.how-to p {
-    margin: 15px;
+.section-heading h2 {
+    font-size: 34px;
+    color: var(--secondary);
+    margin: 10px 0;
 }
 
-.ai-tutor {
-    background-color: #dceafa;
+.section-heading p {
+    color: var(--muted);
 }
 
-.ai-tutor p {
-    margin: 20px;
-}
+/* =====================================
+   SUBJECT CARDS
+===================================== */
 
-footer {
-    background-color: #12345a;
-    color: white;
-    padding: 25px;
-    text-align: center;
-}
-
-/* Dashboard */
-
-.dashboard {
-    padding: 50px 5%;
-}
-
-.dashboard h1 {
-    margin-bottom: 12px;
-}
-
-.dashboard > p {
-    margin-bottom: 30px;
-    color: #667085;
-}
-
-.subject-container {
+.subject-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 30px;
+    gap: 25px;
 }
 
-.subject {
-    background: white;
-    padding: 25px;
+.subject-card {
+    background: var(--white);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: 0.3s;
+}
+
+.subject-card:hover {
+    transform: translateY(-7px);
+}
+
+.subject-icon {
+    width: 65px;
+    height: 65px;
     border-radius: 12px;
-    box-shadow: 0 3px 10px #ddd;
-}
-
-.subject h3 {
-    margin-bottom: 15px;
-}
-
-.subject p {
-    line-height: 1.6;
+    background: #e7f7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
     margin-bottom: 20px;
 }
 
-/* Science AI Tutor */
+.subject-card h3 {
+    font-size: 23px;
+    margin-bottom: 10px;
+    color: var(--secondary);
+}
 
-.ai-button {
+.subject-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.subject-card a {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.subject-card a:hover {
+    text-decoration: underline;
+}
+
+/* =====================================
+   FEATURES
+===================================== */
+
+.features-section {
+    background: #eaf4f7;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.feature-card > span {
+    font-size: 35px;
+}
+
+.feature-card h3 {
+    margin: 15px 0 8px;
+    color: var(--secondary);
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   HOW VPSL WORKS
+===================================== */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.step-card {
+    padding: 25px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.step-number {
+    color: var(--primary);
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.step-card h3 {
+    margin: 12px 0;
+    color: var(--secondary);
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   ABOUT SECTION
+===================================== */
+
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-content h2 {
+    font-size: 34px;
+    color: var(--secondary);
+    margin: 15px 0;
+}
+
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+.about-content .btn {
+    margin-top: 10px;
+}
+
+.about-visual {
+    min-height: 300px;
+    background: linear-gradient(135deg, #087f8c, #102a43);
+    border-radius: 18px;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.about-visual span {
+    font-size: 100px;
+}
+
+.about-visual h3 {
+    margin-top: 15px;
+}
+
+/* =====================================
+   CALL TO ACTION
+===================================== */
+
+.cta-section {
+    text-align: center;
+    padding: 70px 20px;
+    background: var(--secondary);
+    color: var(--white);
+}
+
+.cta-section h2 {
+    font-size: 32px;
+}
+
+.cta-section p {
+    margin: 12px 0 25px;
+    color: #d9e2ec;
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+.main-footer {
+    background: #071b2d;
+    color: var(--white);
+    padding: 35px 8%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-content p {
+    color: #bcccdc;
+    font-size: 13px;
+}
+
+/* =====================================
+   SHARED DASHBOARD COMPONENTS
+===================================== */
+
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--secondary);
+    color: var(--white);
+    padding: 25px 18px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    margin-bottom: 30px;
+    color: #5eead4;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 7px;
+    color: #d9e2ec;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.dashboard-main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+.dashboard-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.dashboard-topbar h1 {
+    color: var(--secondary);
+    font-size: 28px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.dashboard-card {
+    background: var(--white);
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.dashboard-card h3 {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dashboard-card strong {
+    display: block;
+    font-size: 28px;
+    color: var(--primary);
+    margin-top: 8px;
+}
+
+.dashboard-panel {
+    background: var(--white);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+}
+
+.dashboard-panel h2 {
+    color: var(--secondary);
+    margin-bottom: 18px;
+}
+
+.dashboard-panel h3 {
+    color: var(--secondary);
+    margin-bottom: 10px;
+}
+
+.dashboard-panel p {
+    color: var(--muted);
+}
+
+/* =====================================
+   FORMS
+===================================== */
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    outline: none;
+    background: var(--white);
+    color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(8,127,140,0.1);
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-button {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-weight: 700;
+}
+
+.form-button:hover {
+    background: var(--primary-dark);
+}
+
+/* =====================================
+   DASHBOARD LISTS AND ITEMS
+===================================== */
+
+.list-item,
+.classroom-card,
+.assignment-card,
+.announcement-card,
+.submission-card,
+.note-card {
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-bottom: 13px;
+    background: var(--white);
+}
+
+.list-item h3,
+.classroom-card h3,
+.assignment-card h3 {
+    color: var(--secondary);
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #e4f6ee;
+    color: var(--success);
+}
+
+.empty-state {
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    background: #f7fafc;
+    border-radius: 9px;
+}
+
+/* =====================================
+   AI TUTOR
+===================================== */
+
+.ai-tutor-button {
     position: fixed;
-    bottom: 25px;
     right: 25px;
-    background: #12345a;
-    color: white;
-    padding: 17px 23px;
-    border-radius: 30px;
+    bottom: 25px;
     z-index: 1000;
-    box-shadow: 0 3px 12px #888;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 35px;
+    padding: 13px 20px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.ai-tutor-button:hover {
+    background: var(--primary-dark);
 }
 
 .ai-chat {
     display: none;
     position: fixed;
-    bottom: 90px;
     right: 25px;
-    width: 320px;
-    max-width: calc(100vw - 40px);
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 20px #aaa;
+    bottom: 90px;
+    width: 340px;
+    max-width: calc(100vw - 30px);
+    height: 440px;
+    background: var(--white);
+    border-radius: 13px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
     z-index: 999;
+    overflow: hidden;
+    flex-direction: column;
 }
 
 .ai-chat.active {
-    display: block;
+    display: flex;
 }
 
-.ai-chat h3 {
-    color: #12345a;
-    margin-bottom: 15px;
+.ai-chat-header {
+    background: var(--primary);
+    color: var(--white);
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ai-chat-header h3 {
+    font-size: 16px;
+}
+
+.ai-chat-header small {
+    font-size: 11px;
+}
+
+.ai-chat-header button {
+    border: none;
+    background: transparent;
+    color: var(--white);
+    font-size: 25px;
 }
 
 .chat-messages {
-    height: 180px;
+    flex: 1;
     overflow-y: auto;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bot-message,
+.user-message {
+    max-width: 85%;
+    padding: 11px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.bot-message {
+    background: #e8f5f5;
+    align-self: flex-start;
+}
+
+.user-message {
+    background: var(--primary);
+    color: var(--white);
+    align-self: flex-end;
+}
+
+.chat-input {
+    display: flex;
+    gap: 7px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+}
+
+.chat-input input {
+    min-width: 0;
+}
+
+.chat-input button {
+    border: none;
     padding: 10px;
-    background: #f4f7fb;
-    margin-bottom: 12px;
-    border-radius: 8px;
+    border-radius: 7px;
+    background: var(--primary);
+    color: var(--white);
 }
 
-.chat-messages p {
-    margin-bottom: 12px;
-    font-size: 14px;
-}
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
-.ai-chat input {
-    width: 100%;
-    margin-bottom: 10px;
-}
-
-@media (max-width: 800px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
+@media (max-width: 1000px) {
+    .main-header {
+        flex-wrap: wrap;
     }
 
-    nav {
-        display: flex;
+    .navbar {
+        order: 3;
+        width: 100%;
+        justify-content: center;
         flex-wrap: wrap;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .hero-content > p {
+        margin: auto;
+    }
+
+    .hero-buttons,
+    .hero-stats {
         justify-content: center;
     }
 
-    .subject-container {
-        grid-template-columns: 1fr;
+    .features-grid,
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    .hero h1 {
-        font-size: 27px;
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
+@media (max-width: 700px) {
+    .main-header {
+        padding: 15px 4%;
+    }
+
+    .navbar {
+        gap: 12px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .header-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 55px 5%;
+    }
+
+    .science-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .science-circle > span:first-child {
+        font-size: 80px;
+    }
+
+    .floating-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 23px;
+    }
+
+    .section {
+        padding: 60px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .subject-grid,
+    .features-grid,
+    .steps-grid,
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .dashboard-main {
+        padding: 18px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 420px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-chat {
+        right: 10px;
+        bottom: 85px;
+    }
+
+    .ai-tutor-button {
+        right: 12px;
+        bottom: 15px;
+    }
+}
+```
