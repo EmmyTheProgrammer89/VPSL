@@ -1,0 +1,666 @@
+
+/* =========================================
+   VPSL - VIRTUAL LABORATORY STYLES
+========================================= */
+
+:root {
+    --lab-primary: #2563eb;
+    --lab-primary-dark: #1d4ed8;
+    --lab-secondary: #0f766e;
+    --lab-background: #f3f6fb;
+    --lab-border: #e2e8f0;
+    --lab-text: #1e293b;
+    --lab-muted: #64748b;
+    --lab-white: #ffffff;
+    --lab-danger: #dc2626;
+    --lab-success: #15803d;
+}
+
+.laboratory-page {
+    background: var(--lab-background);
+    color: var(--lab-text);
+    min-height: 100vh;
+}
+
+.lab-container {
+    width: min(1500px, 95%);
+    margin: 35px auto;
+}
+
+/* INTRODUCTION */
+
+.lab-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.lab-intro h1 {
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    margin: 10px 0;
+}
+
+.lab-intro p {
+    color: var(--lab-muted);
+    max-width: 700px;
+    line-height: 1.7;
+}
+
+.section-label {
+    color: var(--lab-primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* COMMON PANELS */
+
+.dashboard-panel {
+    background: var(--lab-white);
+    border: 1px solid var(--lab-border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    min-width: 0;
+}
+
+.panel-heading {
+    margin-bottom: 20px;
+}
+
+.panel-heading h2,
+.current-experiment h2 {
+    margin-bottom: 7px;
+}
+
+.panel-heading p,
+.current-experiment p {
+    color: var(--lab-muted);
+    line-height: 1.6;
+}
+
+/* EXPERIMENT SELECTION */
+
+.experiment-selector {
+    margin-bottom: 22px;
+}
+
+.experiment-search {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.experiment-search .form-group {
+    margin-bottom: 0;
+}
+
+.experiment-search input,
+.experiment-search select,
+.notebook-section textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--lab-border);
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+}
+
+.experiment-search input:focus,
+.experiment-search select:focus,
+.notebook-section textarea:focus {
+    outline: 2px solid rgba(37, 99, 235, 0.2);
+    border-color: var(--lab-primary);
+}
+
+.experiment-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.experiment-card {
+    background: #f8fafc;
+    border: 1px solid var(--lab-border);
+    border-radius: 10px;
+    padding: 15px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.experiment-card:hover {
+    border-color: var(--lab-primary);
+    transform: translateY(-2px);
+}
+
+.experiment-card.active {
+    background: #eff6ff;
+    border: 2px solid var(--lab-primary);
+}
+
+.experiment-card h3 {
+    font-size: 0.98rem;
+    margin-bottom: 7px;
+}
+
+.experiment-card p {
+    color: var(--lab-muted);
+    font-size: 0.85rem;
+}
+
+/* CURRENT EXPERIMENT */
+
+.current-experiment {
+    margin-bottom: 22px;
+}
+
+.experiment-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+/* THREE COLUMN LABORATORY */
+
+.laboratory-grid {
+    display: grid;
+    grid-template-columns: minmax(190px, 0.85fr)
+                           minmax(230px, 1fr)
+                           minmax(380px, 2fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.apparatus-panel,
+.procedure-panel,
+.workspace-panel {
+    min-height: 500px;
+}
+
+/* APPARATUS LIBRARY */
+
+.apparatus-library {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.apparatus-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--lab-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.apparatus-item:hover {
+    background: #eff6ff;
+    border-color: var(--lab-primary);
+}
+
+.apparatus-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    background: #dbeafe;
+    border-radius: 10px;
+    font-size: 1.5rem;
+}
+
+.apparatus-item h3 {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.apparatus-item p {
+    color: var(--lab-muted);
+    font-size: 0.78rem;
+}
+
+.apparatus-tip {
+    margin-top: 20px;
+    padding: 13px;
+    background: #eff6ff;
+    border-radius: 9px;
+    color: #1e40af;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+/* EXPERIMENT PROCEDURE */
+
+.experiment-procedure {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.procedure-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid var(--lab-border);
+    border-radius: 9px;
+}
+
+.procedure-step input {
+    margin-top: 4px;
+    accent-color: var(--lab-primary);
+}
+
+.procedure-step.completed {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.procedure-step label {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+/* PROGRESS */
+
+.procedure-progress {
+    margin-top: 22px;
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    font-size: 0.85rem;
+}
+
+.progress-track {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: var(--lab-primary);
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+/* VIDEO PLACEHOLDER */
+
+.lab-video-placeholder {
+    margin-top: 25px;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 18px;
+    border-radius: 10px;
+    background: #eff6ff;
+}
+
+.video-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--lab-primary);
+    color: white;
+    margin-bottom: 10px;
+}
+
+.lab-video-placeholder h3 {
+    font-size: 0.95rem;
+}
+
+.lab-video-placeholder p {
+    font-size: 0.8rem;
+    color: var(--lab-muted);
+    margin-top: 5px;
+}
+
+/* WORKSPACE */
+
+.workspace-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--lab-muted);
+}
+
+.workspace-toolbar small {
+    font-weight: 400;
+}
+
+.virtual-workspace {
+    position: relative;
+    display: block;
+    min-height: 430px;
+    overflow: hidden;
+    background-color: #f8fafc;
+    background-image:
+        linear-gradient(#e2e8f0 1px, transparent 1px),
+        linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+    background-size: 25px 25px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 10px;
+    touch-action: none;
+}
+
+.workspace-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--lab-muted);
+    pointer-events: none;
+}
+
+.workspace-empty span {
+    font-size: 3rem;
+    color: #94a3b8;
+}
+
+.workspace-empty p {
+    font-weight: 700;
+    margin: 8px 0;
+}
+
+.workspace-empty small {
+    font-size: 0.8rem;
+}
+
+/* DRAGGABLE EQUIPMENT */
+
+.workspace-item {
+    position: absolute;
+    width: 115px;
+    min-height: 105px;
+    box-sizing: border-box;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+    cursor: grab;
+    z-index: 2;
+    user-select: none;
+    touch-action: none;
+}
+
+.workspace-item:active {
+    cursor: grabbing;
+}
+
+.workspace-item.selected-apparatus {
+    outline: 3px solid #60a5fa;
+    border-color: var(--lab-primary);
+}
+
+.workspace-item .apparatus-icon {
+    background: #eff6ff;
+}
+
+.workspace-item h4 {
+    font-size: 0.75rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.workspace-item button {
+    font-size: 0.7rem;
+    border: none;
+    background: #fee2e2;
+    color: #991b1b;
+    border-radius: 5px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+/* CONNECTION LINES */
+
+.connection-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.connection-line {
+    stroke: #2563eb;
+    stroke-width: 3;
+    stroke-dasharray: 7 5;
+    fill: none;
+}
+
+/* WORKSPACE BUTTONS */
+
+.workspace-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.workspace-actions button {
+    font-size: 0.8rem;
+}
+
+.workspace-actions .active {
+    background: #0f766e;
+    color: white;
+}
+
+.btn-danger {
+    background: var(--lab-danger);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 15px;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background: #b91c1c;
+}
+
+/* MESSAGES */
+
+.lab-message {
+    min-height: 20px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.lab-message.success {
+    color: var(--lab-success);
+}
+
+.lab-message.error {
+    color: var(--lab-danger);
+}
+
+/* SIMULATION PANEL */
+
+.simulation-panel {
+    margin-top: 22px;
+    padding: 17px;
+    border: 1px solid var(--lab-border);
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.simulation-panel h3 {
+    margin-bottom: 8px;
+}
+
+.simulation-panel > p {
+    color: var(--lab-muted);
+    font-size: 0.85rem;
+    line-height: 1.5;
+}
+
+.simulation-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.simulation-controls label {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.simulation-controls input,
+.simulation-controls select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--lab-border);
+    border-radius: 7px;
+    background: white;
+    font: inherit;
+    margin-top: 5px;
+}
+
+.simulation-results {
+    margin-top: 15px;
+    padding: 14px;
+    min-height: 65px;
+    border-radius: 8px;
+    background: white;
+    border: 1px solid var(--lab-border);
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.simulation-results h4 {
+    margin-bottom: 8px;
+    color: var(--lab-primary-dark);
+}
+
+.simulation-results p {
+    margin-bottom: 6px;
+}
+
+/* NOTEBOOK */
+
+.notebook-section {
+    margin-top: 22px;
+}
+
+.notebook-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.notebook-section textarea {
+    resize: vertical;
+    min-height: 140px;
+    line-height: 1.6;
+}
+
+/* EMPTY STATES */
+
+.empty-state {
+    padding: 20px;
+    text-align: center;
+    color: var(--lab-muted);
+    background: #f8fafc;
+    border-radius: 9px;
+    font-size: 0.88rem;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .laboratory-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .workspace-panel {
+        grid-column: 1 / -1;
+    }
+
+    .apparatus-library {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .lab-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .lab-intro {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .experiment-search,
+    .laboratory-grid,
+    .notebook-grid {
+    grid-template-columns: 1fr;
+    }
+
+    .workspace-panel {
+        grid-column: auto;
+    }
+
+    .apparatus-library {
+        grid-template-columns: 1fr;
+    }
+
+    .experiment-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .virtual-workspace {
+        min-height: 500px;
+    }
+
+    .workspace-actions {
+        flex-direction: column;
+    }
+
+    .workspace-actions button {
+        width: 100%;
+    }
+}
