@@ -1,125 +1,298 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtual Portable Science Laboratory</title>
+    <meta name="description" content="Virtual Portable Science Laboratory - Learn science through interactive virtual experiments.">
+    <title>VPSL | Virtual Portable Science Laboratory</title>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Navigation -->
-    <header>
-        <h2>VPSL</h2>
+    <header class="main-header">
+        <div class="logo">
+            <span class="logo-icon">🔬</span>
+            <div>
+                <h2>VPSL</h2>
+                <small>Virtual Portable Science Laboratory</small>
+            </div>
+        </div>
 
-        <nav>
-            <a href="index.html">Home</a>
-            <a href="#biology">Biology</a>
-            <a href="#chemistry">Chemistry</a>
-            <a href="#physics">Physics</a>
+        <nav class="navbar">
+            <a href="index.html" class="active">Home</a>
+            <a href="laboratory/experiment.html?subject=Physics">Physics</a>
+            <a href="laboratory/experiment.html?subject=Biology">Biology</a>
+            <a href="laboratory/experiment.html?subject=Chemistry">Chemistry</a>
             <a href="#about">About</a>
         </nav>
 
-        <div>
-            <a href="teacher/teacher.html">Teacher Login</a>
-            <a href="student/student.html">Student Login</a>
+        <div class="header-buttons">
+            <a href="student/student.html" class="btn btn-outline">Student</a>
+            <a href="teacher/teacher.html" class="btn btn-primary">Teacher</a>
         </div>
     </header>
 
-    <!-- Welcome section -->
-    <section class="hero">
-        <h1>Welcome to Virtual Portable Science Laboratory</h1>
+    <main>
 
-        <p>
-            Explore science, perform virtual experiments,
-            and discover the world of Biology, Chemistry
-            and Physics without needing a physical laboratory.
-        </p>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-label">LEARN • EXPLORE • EXPERIMENT</span>
 
-        <input type="search"
-               placeholder="Search for an experiment...">
+                <h1>
+                    Science Education Without
+                    <span>Laboratory Limitations</span>
+                </h1>
 
-        <button>Search</button>
-    </section>
+                <p>
+                    Discover science through interactive virtual experiments.
+                    VPSL helps students explore Biology, Chemistry and Physics
+                    even when their schools do not have physical science laboratories.
+                </p>
 
-    <!-- Subjects -->
-    <section class="subjects">
+                <div class="hero-buttons">
+                    <a href="laboratory/experiment.html" class="btn btn-primary">
+                        Explore Laboratory →
+                    </a>
 
-        <h2>Explore Our Laboratories</h2>
+                    <a href="#subjects" class="btn btn-outline">
+                        Explore Subjects
+                    </a>
+                </div>
 
-        <div class="subject-container">
+                <div class="hero-stats">
+                    <div>
+                        <h3>03</h3>
+                        <p>Science Subjects</p>
+                    </div>
 
-            <div class="subject" id="biology">
-                <h3>Biology Laboratory</h3>
-                <p>Explore living organisms, cells,
-                human anatomy and biological experiments.</p>
-                <button>Explore Biology</button>
+                    <div>
+                        <h3>Virtual</h3>
+                        <p>Experiments</p>
+                    </div>
+
+                    <div>
+                        <h3>Anytime</h3>
+                        <p>Learning</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="subject" id="chemistry">
-                <h3>Chemistry Laboratory</h3>
-                <p>Discover chemical reactions,
-                substances and laboratory experiments.</p>
-                <button>Explore Chemistry</button>
+            <div class="hero-visual">
+                <div class="science-circle">
+                    <span>🔬</span>
+                    <span class="floating-icon icon-one">🧪</span>
+                    <span class="floating-icon icon-two">⚛️</span>
+                    <span class="floating-icon icon-three">🧬</span>
+                    <span class="floating-icon icon-four">🔭</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section subjects-section" id="subjects">
+            <div class="section-heading">
+                <span>OUR LEARNING AREAS</span>
+                <h2>Explore Science Subjects</h2>
+                <p>Choose a subject and discover the world of practical science.</p>
             </div>
 
-            <div class="subject" id="physics">
-                <h3>Physics Laboratory</h3>
-                <p>Explore electricity, light, motion,
-                forces and other physical phenomena.</p>
-                <button>Explore Physics</button>
+            <div class="subject-grid">
+
+                <article class="subject-card biology-card">
+                    <div class="subject-icon">🧬</div>
+                    <h3>Biology</h3>
+                    <p>
+                        Explore living organisms, cells, organs,
+                        human anatomy and biological processes.
+                    </p>
+                    <a href="laboratory/experiment.html?subject=Biology">
+                        Explore Biology →
+                    </a>
+                </article>
+
+                <article class="subject-card chemistry-card">
+                    <div class="subject-icon">🧪</div>
+                    <h3>Chemistry</h3>
+                    <p>
+                        Discover chemical reactions, acids,
+                        bases, atoms and mixtures through simulations.
+                    </p>
+                    <a href="laboratory/experiment.html?subject=Chemistry">
+                        Explore Chemistry →
+                    </a>
+                </article>
+
+                <article class="subject-card physics-card">
+                    <div class="subject-icon">⚡</div>
+                    <h3>Physics</h3>
+                    <p>
+                        Understand light, electricity, mirrors,
+                        motion and other physical phenomena.
+                    </p>
+                    <a href="laboratory/experiment.html?subject=Physics">
+                        Explore Physics →
+                    </a>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="section features-section">
+            <div class="section-heading">
+                <span>WHY VPSL?</span>
+                <h2>A New Way to Experience Science</h2>
+                <p>Learning science should not depend only on having a physical laboratory.</p>
             </div>
 
+            <div class="features-grid">
+
+                <div class="feature-card">
+                    <span>🖥️</span>
+                    <h3>Virtual Experiments</h3>
+                    <p>Explore scientific experiments through an interactive digital workspace.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>🎓</span>
+                    <h3>Student Learning</h3>
+                    <p>Practise experiments, record observations and improve scientific understanding.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>👨‍🏫</span>
+                    <h3>Teacher Management</h3>
+                    <p>Teachers can organize classrooms, assign experiments and review student work.</p>
+                </div>
+
+                <div class="feature-card">
+                    <span>🤖</span>
+                    <h3>AI Learning Assistant</h3>
+                    <p>Ask questions and get learning support through the AI Tutor when connected.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="section how-section">
+            <div class="section-heading">
+                <span>GET STARTED</span>
+                <h2>How VPSL Works</h2>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <h3>Choose a Subject</h3>
+                    <p>Select Biology, Chemistry or Physics.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <h3>Select an Experiment</h3>
+                    <p>Choose the experiment you want to explore.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <h3>Perform the Experiment</h3>
+                    <p>Use virtual apparatus and follow the experiment procedures.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">04</span>
+                    <h3>Record Your Results</h3>
+                    <p>Write observations and conclusions about your experiment.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section about-section" id="about">
+            <div class="about-content">
+                <span>ABOUT THE PROJECT</span>
+                <h2>Making Science Learning Accessible to Everyone</h2>
+
+                <p>
+                    The Virtual Portable Science Laboratory (VPSL) is an
+                    educational platform designed to support schools and
+                    students who have limited access to physical science
+                    laboratory facilities.
+                </p>
+
+                <p>
+                    By using virtual experiments, interactive learning tools
+                    and teacher-supported activities, VPSL aims to make
+                    science education more practical, accessible and engaging.
+                </p>
+
+                <a href="student/student.html" class="btn btn-primary">
+                    Start Learning →
+                </a>
+            </div>
+
+            <div class="about-visual">
+                <span>🔬</span>
+                <h3>Explore. Experiment. Discover.</h3>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Explore the World of Science?</h2>
+            <p>Start your virtual laboratory learning experience today.</p>
+
+            <a href="laboratory/experiment.html" class="btn btn-light">
+                Enter Virtual Laboratory →
+            </a>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div>
+                <h2>🔬 VPSL</h2>
+                <p>Virtual Portable Science Laboratory</p>
+            </div>
+
+            <div>
+                <p>Making science education accessible through technology.</p>
+                <p>© <span id="currentYear">2026</span> VPSL. All rights reserved.</p>
+            </div>
         </div>
-    </section>
-
-    <!-- How to use -->
-    <section class="how-to">
-        <h2>How to Use Our Laboratory</h2>
-
-        <p>1. Choose your science subject.</p>
-        <p>2. Search for an experiment.</p>
-        <p>3. Watch the demonstration video.</p>
-        <p>4. Read the experimental procedures.</p>
-        <p>5. Perform the experiment in the workspace.</p>
-        <p>6. Record your observations and results.</p>
-    </section>
-
-    <!-- AI Tutor -->
-    <section class="ai-tutor">
-        <h2>Meet Your Science AI Tutor</h2>
-
-        <p>
-            Have a question about Biology, Chemistry
-            or Physics? Ask our AI Tutor and get
-            explanations to help you understand science.
-        </p>
-
-        <a href="student/student.html">
-            <button>Ask a Science Question</button>
-        </a>
-    </section>
-
-    <!-- About -->
-    <section id="about">
-        <h2>About Our Project</h2>
-
-        <p>
-            Virtual Portable Science Laboratory is an
-            educational platform designed to make practical
-            science learning accessible to students,
-            especially in schools without physical laboratories.
-        </p>
-    </section>
-
-    <footer>
-        <p>Virtual Portable Science Laboratory</p>
-        <p>Making Science Practical and Accessible.</p>
     </footer>
+
+    <button class="ai-tutor-button" id="aiTutorButton"
+            onclick="toggleAI()" aria-label="Open AI Tutor">
+        🤖
+        <span>Ask AI Tutor</span>
+    </button>
+
+    <div class="ai-chat" id="aiChat">
+        <div class="ai-chat-header">
+            <div>
+                <h3>🤖 VPSL AI Tutor</h3>
+                <small>Your science learning assistant</small>
+            </div>
+            <button onclick="toggleAI()" aria-label="Close AI Tutor">×</button>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="bot-message">
+                Hello! Welcome to VPSL. What science question would you like help with?
+            </div>
+        </div>
+
+        <div class="chat-input">
+            <input type="text" id="aiQuestion"
+                   placeholder="Ask a science question..."
+                   onkeydown="if(event.key==='Enter') sendQuestion()">
+
+            <button onclick="sendQuestion()">Send</button>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 
 </body>
 </html>
+```
