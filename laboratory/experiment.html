@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Laboratory | VPSL</title>
+
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="lab.css">
+</head>
+
+<body class="laboratory-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="../index.html" class="logo">VPSL</a>
+
+            <nav class="main-nav">
+                <a href="../index.html">Home</a>
+                <a href="../student/student.html">Student Dashboard</a>
+                <a href="../index.html#about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="lab-container">
+
+        <!-- PAGE INTRODUCTION -->
+        <section class="lab-intro">
+            <div>
+                <span class="section-label">VIRTUAL SCIENCE LABORATORY</span>
+                <h1>Explore. Experiment. Discover.</h1>
+                <p>
+                    Learn science by performing virtual experiments.
+                    Select apparatus, follow the procedure, build your
+                    experiment and observe the results.
+                </p>
+            </div>
+
+            <a href="../student/student.html" class="btn btn-secondary">
+                Back to Dashboard
+            </a>
+        </section>
+
+        <!-- EXPERIMENT SELECTION -->
+        <section class="experiment-selector dashboard-panel">
+            <h2>Choose Your Experiment</h2>
+
+            <div class="experiment-search">
+                <div class="form-group">
+                    <label for="subjectSelect">Science Subject</label>
+                    <select id="subjectSelect">
+                        <option value="Physics">Physics</option>
+                        <option value="Chemistry">Chemistry</option>
+                        <option value="Biology">Biology</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="experimentSearch">Search Experiment</label>
+                    <input
+                        type="search"
+                        id="experimentSearch"
+                        placeholder="Search experiments..."
+                    >
+                </div>
+            </div>
+
+            <div id="experimentList" class="experiment-list"></div>
+        </section>
+
+        <!-- CURRENT EXPERIMENT -->
+        <section class="current-experiment dashboard-panel">
+            <div class="experiment-heading">
+                <div>
+                    <span class="section-label">CURRENT EXPERIMENT</span>
+                    <h2 id="experimentTitle">Select an Experiment</h2>
+                    <p id="experimentDescription">
+                        Choose an experiment above to begin learning.
+                    </p>
+                </div>
+
+                <span id="experimentSubject" class="status">
+                    Not selected
+                </span>
+            </div>
+        </section>
+
+        <!-- THREE COLUMN LABORATORY -->
+        <section class="laboratory-grid">
+
+            <!-- LEFT: APPARATUS LIBRARY -->
+            <aside class="apparatus-panel dashboard-panel">
+                <div class="panel-heading">
+                    <h2>Apparatus Library</h2>
+                    <p>Select equipment to add it to your workspace.</p>
+                </div>
+
+                <div id="apparatusLibrary" class="apparatus-library">
+                    <div class="empty-state">
+                        Select an experiment to view its apparatus.
+                    </div>
+                </div>
+
+                <div class="apparatus-tip">
+                    <strong>Tip:</strong>
+                    Select an apparatus to place it in your virtual workspace.
+                </div>
+            </aside>
+
+            <!-- MIDDLE: PROCEDURE -->
+            <section class="procedure-panel dashboard-panel">
+                <div class="panel-heading">
+                    <h2>Experiment Procedure</h2>
+                    <p>Follow each step carefully.</p>
+                </div>
+
+                <div id="experimentProcedure" class="experiment-procedure">
+                    <div class="empty-state">
+                        Experiment instructions will appear here.
+                    </div>
+                </div>
+
+                <div class="procedure-progress">
+                    <div class="progress-heading">
+                        <span>Experiment Progress</span>
+                        <strong id="progressText">0%</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progressBar" class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div class="lab-video-placeholder">
+                    <div class="video-icon">▶</div>
+                    <h3>Experiment Demonstration</h3>
+                    <p>
+                        A visual demonstration area for future experiment
+                        videos and animations.
+                    </p>
+                </div>
+            </section>
+
+            <!-- RIGHT: VIRTUAL WORKSPACE -->
+            <section class="workspace-panel dashboard-panel">
+                <div class="panel-heading">
+                    <h2>Virtual Workspace</h2>
+                    <p>Arrange and connect your apparatus here.</p>
+                </div>
+
+                <div class="workspace-toolbar">
+                    <span>YOUR EXPERIMENT TABLE</span>
+                    <small>Drag equipment to arrange it.</small>
+                </div>
+
+                <div id="virtualWorkspace" class="virtual-workspace">
+                    <div class="workspace-empty">
+                        <span>＋</span>
+                        <p>Your workspace is empty.</p>
+                        <small>Select apparatus from the library.</small>
+                    </div>
+                </div>
+
+                <div class="workspace-actions">
+                    <button
+                        type="button"
+                        id="connectModeBtn"
+                        class="btn btn-secondary"
+                    >
+                        Connect Apparatus
+                    </button>
+
+                    <button
+                        type="button"
+                        id="runSimulationBtn"
+                        class="btn btn-primary"
+                    >
+                        Run Simulation
+                    </button>
+
+                    <button
+                        type="button"
+                        id="saveProgressBtn"
+                        class="btn btn-secondary"
+                    >
+                        Save Progress
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearWorkspaceBtn"
+                        class="btn btn-danger"
+                    >
+                        Clear Workspace
+                    </button>
+                </div>
+
+                <p id="workspaceMessage" class="lab-message"></p>
+
+                <!-- SIMULATION -->
+                <div class="simulation-panel">
+                    <h3>Experiment Simulation</h3>
+
+                    <p id="simulationInstructions">
+                        Arrange and connect your apparatus, then run the
+                        simulation.
+                    </p>
+
+                    <div id="simulationControls" class="simulation-controls">
+                    </div>
+
+                    <div id="simulationResults" class="simulation-results">
+                        <p>Your experiment results will appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- STUDENT NOTEBOOK -->
+        <section class="notebook-section dashboard-panel">
+            <div class="panel-heading">
+                <h2>My Laboratory Notebook</h2>
+                <p>Record what you observe during the experiment.</p>
+            </div>
+
+            <div class="notebook-grid">
+                <div class="form-group">
+                    <label for="observations">
+                        Experiment Observations
+                    </label>
+
+                    <textarea
+                        id="observations"
+                        rows="6"
+                        placeholder="Write what you observed during the experiment..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="conclusion">
+                        Experiment Conclusion
+                    </label>
+
+                    <textarea
+                        id="conclusion"
+                        rows="6"
+                        placeholder="Explain what you learned from this experiment..."
+                    ></textarea>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                id="submitExperimentBtn"
+                class="btn btn-primary"
+            >
+                Submit Experiment
+            </button>
+
+            <p id="submissionMessage" class="lab-message"></p>
+        </section>
+
+    </main>
+
+    <!-- AI TUTOR -->
+    <button
+        type="button"
+        class="ai-float-button"
+        onclick="toggleAI()"
+        aria-label="Open AI Tutor"
+    >
+        AI
+    </button>
+
+    <div class="ai-chat" id="aiChat">
+        <div class="ai-chat-header">
+            <div>
+                <h3>VPSL AI Tutor</h3>
+                <small>Science Learning Assistant</small>
+            </div>
+
+            <button
+                type="button"
+                onclick="toggleAI()"
+                aria-label="Close AI Tutor"
+            >
+                ×
+            </button>
+        </div>
+
+        <div class="ai-chat-messages" id="chatMessages">
+            <div class="ai-message">
+                Hello! What would you like to understand about this experiment?
+            </div>
+        </div>
+
+        <form class="ai-chat-form" onsubmit="sendQuestion(event)">
+            <input
+                type="text"
+                id="aiQuestion"
+                placeholder="Ask a science question..."
+                required
+            >
+
+            <button type="submit">Send</button>
+        </form>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="../script.js"></script>
+    <script src="lab.js"></script>
+
+</body>
+</html>
