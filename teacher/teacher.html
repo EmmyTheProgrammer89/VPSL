@@ -1,85 +1,253 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Teacher Dashboard | VPSL</title>
+    <title>Teacher Portal | VPSL</title>
 
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="teacher.css">
 </head>
 
-<body>
+<body class="teacher-page">
 
-<div class="dashboard-layout">
+<div class="teacher-layout">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+    <aside class="teacher-sidebar" id="teacherSidebar">
 
-        <h2>🔬 VPSL</h2>
+        <div class="teacher-brand">
+            <div class="brand-icon">V</div>
+            <div>
+                <h2>VPSL</h2>
+                <span>Teacher Portal</span>
+            </div>
+        </div>
 
-        <p style="color:#bcccdc; margin-bottom:25px;">
-            Teacher Portal
-        </p>
+        <div class="teacher-profile">
+            <div class="teacher-avatar">T</div>
+            <div>
+                <h3>Teacher Workspace</h3>
+                <p>Science Educator</p>
+            </div>
+        </div>
 
-        <a href="../index.html">🏠 Home</a>
-        <a href="#overview" class="active">📊 Dashboard</a>
-        <a href="#classrooms">🏫 My Classrooms</a>
-        <a href="#assignments">🧪 Assign Experiments</a>
-        <a href="#announcements">📢 Announcements</a>
-        <a href="#submissions">📝 Student Submissions</a>
-        <a href="#reports">📈 Reports</a>
+        <nav class="teacher-navigation">
 
-        <hr style="border-color:#456; margin:25px 0;">
+            <span class="nav-heading">MAIN MENU</span>
 
-        <a href="../laboratory/experiment.html">🔬 Virtual Laboratory</a>
-        <a href="../index.html">🚪 Exit Dashboard</a>
+            <a href="#overview" class="teacher-nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#classrooms" class="teacher-nav-link">
+                <span>▣</span> My Classrooms
+            </a>
+
+            <a href="#assignments" class="teacher-nav-link">
+                <span>📝</span> Assignments
+            </a>
+
+            <a href="#submissions" class="teacher-nav-link">
+                <span>📋</span> Student Work
+            </a>
+
+            <a href="#announcements" class="teacher-nav-link">
+                <span>📢</span> Announcements
+            </a>
+
+            <span class="nav-heading">MANAGEMENT</span>
+
+            <a href="#reports" class="teacher-nav-link">
+                <span>📊</span> Reports
+            </a>
+
+            <a href="../index.html" class="teacher-nav-link">
+                <span>⌂</span> Main Website
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-help">
+                <div>💡</div>
+                <h4>Need assistance?</h4>
+                <p>Use the AI Tutor to help explain science concepts.</p>
+                <button type="button" onclick="toggleAI()">
+                    Open AI Tutor
+                </button>
+            </div>
+
+            <p class="sidebar-version">VPSL • Teacher Workspace</p>
+        </div>
 
     </aside>
 
 
     <!-- MAIN CONTENT -->
-    <main class="dashboard-main">
+    <main class="teacher-main">
 
         <!-- TOP BAR -->
-        <header class="dashboard-topbar">
+        <header class="teacher-topbar">
 
-            <div>
-                <h1>Teacher Dashboard</h1>
-                <p>Welcome to your VPSL teaching workspace.</p>
+            <div class="topbar-left">
+                <button
+                    class="sidebar-toggle"
+                    id="sidebarToggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                >☰</button>
+
+                <div>
+                    <h2 id="topbarTitle">Dashboard</h2>
+                    <p>Manage your science learning activities.</p>
+                </div>
             </div>
 
-            <div>
-                <span class="status">Teacher Portal</span>
+            <div class="topbar-right">
+                <div class="teacher-date" id="teacherDate">
+                    Teacher Workspace
+                </div>
+
+                <div class="topbar-avatar">T</div>
             </div>
 
         </header>
 
 
-        <!-- OVERVIEW -->
-        <section id="overview">
+        <!-- DASHBOARD OVERVIEW -->
+        <section id="overview" class="teacher-section">
 
-            <div class="dashboard-cards">
-
-                <div class="dashboard-card">
-                    <h3>Total Classrooms</h3>
-                    <strong id="classroomCount">0</strong>
+            <div class="welcome-banner">
+                <div>
+                    <span>TEACHER WORKSPACE</span>
+                    <h1>Welcome to your dashboard!</h1>
+                    <p>
+                        Manage your classrooms, create science assignments,
+                        review student work and track learning progress.
+                    </p>
                 </div>
 
-                <div class="dashboard-card">
-                    <h3>Total Students</h3>
-                    <strong id="studentCount">0</strong>
+                <div class="welcome-illustration">🔬</div>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="teacher-stats-grid">
+
+                <div class="teacher-stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <div>
+                        <p>Total Classrooms</p>
+                        <h2 id="classroomCount">0</h2>
+                        <span>Created classrooms</span>
+                    </div>
                 </div>
 
-                <div class="dashboard-card">
-                    <h3>Assigned Experiments</h3>
-                    <strong id="assignmentCount">0</strong>
+                <div class="teacher-stat-card">
+                    <div class="stat-icon purple">👨‍🎓</div>
+                    <div>
+                        <p>Total Students</p>
+                        <h2 id="studentCount">0</h2>
+                        <span>Students in your classes</span>
+                    </div>
                 </div>
 
-                <div class="dashboard-card">
-                    <h3>Submissions</h3>
-                    <strong id="submissionCount">0</strong>
+                <div class="teacher-stat-card">
+                    <div class="stat-icon orange">📝</div>
+                    <div>
+                        <p>Assignments</p>
+                        <h2 id="assignmentCount">0</h2>
+                        <span>Created assignments</span>
+                    </div>
+                </div>
+
+                <div class="teacher-stat-card">
+                    <div class="stat-icon green">📥</div>
+                    <div>
+                        <p>Submissions</p>
+                        <h2 id="submissionCount">0</h2>
+                        <span>Student submissions</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD CONTENT -->
+            <div class="teacher-dashboard-grid">
+
+                <div class="teacher-content-card quick-actions">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Quick Actions</h2>
+                            <p>Start managing your learning activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-action-grid">
+
+                        <a href="#classrooms" class="quick-action">
+                            <span class="quick-icon blue">▣</span>
+                            <strong>Create Classroom</strong>
+                            <small>Set up a learning space</small>
+                        </a>
+
+                        <a href="#assignments" class="quick-action">
+                            <span class="quick-icon purple">📝</span>
+                            <strong>Create Assignment</strong>
+                            <small>Give students experiments</small>
+                        </a>
+
+                        <a href="#announcements" class="quick-action">
+                            <span class="quick-icon orange">📢</span>
+                            <strong>Post Announcement</strong>
+                            <small>Share important information</small>
+                        </a>
+
+                        <a href="#submissions" class="quick-action">
+                            <span class="quick-icon green">📋</span>
+                            <strong>Review Student Work</strong>
+                            <small>Check submitted experiments</small>
+                        </a>
+
+                    </div>
+                </div>
+
+
+                <div class="teacher-content-card dashboard-guide">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Teaching Guide</h2>
+                            <p>Make the most of VPSL.</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-item">
+                        <span>01</span>
+                        <div>
+                            <h4>Create a classroom</h4>
+                            <p>Give students a classroom code to join.</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-item">
+                        <span>02</span>
+                        <div>
+                            <h4>Assign experiments</h4>
+                            <p>Give students practical science activities.</p>
+                        </div>
+                    </div>
+
+                    <div class="guide-item">
+                        <span>03</span>
+                        <div>
+                            <h4>Review their work</h4>
+                            <p>Read observations and provide feedback.</p>
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
@@ -87,187 +255,171 @@
         </section>
 
 
-        <!-- CLASSROOM MANAGEMENT -->
-        <section id="classrooms" class="dashboard-panel">
+        <!-- CLASSROOMS -->
+        <section id="classrooms" class="teacher-section">
 
-            <h2>🏫 Classroom Management</h2>
+            <div class="section-title-row">
+                <div>
+                    <span class="section-eyebrow">CLASS MANAGEMENT</span>
+                    <h1>My Classrooms</h1>
+                    <p>Create and manage your science classes.</p>
+                </div>
+            </div>
 
-            <p>Create classrooms and invite students using a joining code.</p>
+            <div class="teacher-management-grid">
 
-            <br>
+                <div class="teacher-content-card">
+                    <h2>Create a Classroom</h2>
+                    <p class="card-description">
+                        Create a new classroom and invite students to join.
+                    </p>
 
-            <form id="createClassForm">
+                    <form id="createClassForm">
 
-                <div class="form-group">
-                    <label for="className">Classroom Name</label>
+                        <div class="teacher-form-group">
+                            <label for="className">Classroom Name</label>
+                            <input
+                                type="text"
+                                id="className"
+                                placeholder="e.g. Senior 4 Biology"
+                                required
+                            >
+                        </div>
 
-                    <input
-                        type="text"
-                        id="className"
-                        placeholder="Example: Senior Four Science"
-                        required
-                    >
+                        <div class="teacher-form-group">
+                            <label for="classSubject">Subject</label>
+                            <select id="classSubject" required>
+                                <option value="">Select subject</option>
+                                <option value="Biology">Biology</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Physics">Physics</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="teacher-primary-btn">
+                            + Create Classroom
+                        </button>
+
+                    </form>
                 </div>
 
-                <div class="form-group">
-                    <label for="classSubject">Subject</label>
+                <div class="teacher-content-card classroom-list-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Your Classrooms</h2>
+                            <p>Classrooms you have created.</p>
+                        </div>
+                    </div>
 
-                    <select id="classSubject" required>
-                        <option value="">Select Subject</option>
-                        <option value="Biology">Biology</option>
-                        <option value="Chemistry">Chemistry</option>
-                        <option value="Physics">Physics</option>
-                        <option value="General Science">General Science</option>
-                    </select>
+                    <div id="teacherClassrooms" class="teacher-dynamic-list">
+                        <div class="teacher-empty">
+                            <span>▣</span>
+                            <h3>No classrooms yet</h3>
+                            <p>Create your first classroom to get started.</p>
+                        </div>
+                    </div>
                 </div>
 
-                <button type="submit" class="form-button">
-                    + Create Classroom
-                </button>
-
-            </form>
-
-            <hr style="margin:25px 0; border:0; border-top:1px solid #d9e2ec;">
-
-            <h3>My Classrooms</h3>
-
-            <div id="teacherClassrooms">
-                <div class="empty-state">
-                    Your classrooms will appear here.
-                </div>
             </div>
 
         </section>
 
 
-        <!-- EXPERIMENT ASSIGNMENTS -->
-        <section id="assignments" class="dashboard-panel">
+        <!-- ASSIGNMENTS -->
+        <section id="assignments" class="teacher-section">
 
-            <h2>🧪 Assign Experiments</h2>
-
-            <p>Give students practical science activities to complete.</p>
-
-            <br>
-
-            <form id="assignmentForm">
-
-                <div class="form-group">
-                    <label for="assignmentClass">Select Classroom</label>
-
-                    <select id="assignmentClass" required>
-                        <option value="">Select Classroom</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="experimentSubject">Science Subject</label>
-
-                    <select id="experimentSubject" required>
-                        <option value="">Select Subject</option>
-                        <option value="Biology">Biology</option>
-                        <option value="Chemistry">Chemistry</option>
-                        <option value="Physics">Physics</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="experimentTitle">Experiment Title</label>
-
-                    <input
-                        type="text"
-                        id="experimentTitle"
-                        placeholder="Example: Reflection in a Plane Mirror"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="assignmentInstructions">
-                        Experiment Instructions
-                    </label>
-
-                    <textarea
-                        id="assignmentInstructions"
-                        placeholder="Explain what students should do..."
-                        required
-                    ></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="assignmentDeadline">Submission Deadline</label>
-
-                    <input
-                        type="date"
-                        id="assignmentDeadline"
-                        required
-                    >
-                </div>
-
-                <button type="submit" class="form-button">
-                    Assign Experiment
-                </button>
-
-            </form>
-
-            <hr style="margin:25px 0; border:0; border-top:1px solid #d9e2ec;">
-
-            <h3>Assigned Experiments</h3>
-
-            <div id="teacherAssignments">
-                <div class="empty-state">
-                    Your assigned experiments will appear here.
+            <div class="section-title-row">
+                <div>
+                    <span class="section-eyebrow">LEARNING ACTIVITIES</span>
+                    <h1>Assignments</h1>
+                    <p>Create and distribute practical science activities.</p>
                 </div>
             </div>
 
-        </section>
+            <div class="teacher-content-card">
+
+                <h2>Create New Assignment</h2>
+                <p class="card-description">
+                    Select a classroom and provide students with an experiment.
+                </p>
+
+                <form id="assignmentForm">
+
+                    <div class="teacher-form-grid">
+
+                        <div class="teacher-form-group">
+                            <label for="assignmentClass">Select Classroom</label>
+                            <select id="assignmentClass" required>
+                                <option value="">Choose classroom</option>
+                            </select>
+                        </div>
+
+                        <div class="teacher-form-group">
+                            <label for="experimentSubject">Science Subject</label>
+                            <select id="experimentSubject" required>
+                                <option value="">Choose subject</option>
+                                <option value="Physics">Physics</option>
+                                <option value="Chemistry">Chemistry</option>
+                                <option value="Biology">Biology</option>
+                            </select>
+                        </div>
+
+                        <div class="teacher-form-group full-width">
+                            <label for="experimentTitle">Assignment Title</label>
+                            <input
+                                type="text"
+                                id="experimentTitle"
+                                placeholder="e.g. Reflection in a Plane Mirror"
+                                required
+                            >
+                        </div>
+
+                        <div class="teacher-form-group full-width">
+                            <label for="assignmentInstructions">
+                                Instructions
+                            </label>
+                            <textarea
+                                id="assignmentInstructions"
+                                rows="5"
+                                placeholder="Explain what students should do..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="teacher-form-group">
+                            <label for="assignmentDeadline">Deadline</label>
+                            <input
+                                type="date"
+                                id="assignmentDeadline"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="teacher-primary-btn">
+                        Publish Assignment
+                    </button>
+
+                </form>
+
+            </div>
 
 
-        <!-- ANNOUNCEMENTS -->
-        <section id="announcements" class="dashboard-panel">
-
-            <h2>📢 Classroom Announcements</h2>
-
-            <p>Share important information with your students.</p>
-
-            <br>
-
-            <form id="announcementForm">
-
-                <div class="form-group">
-                    <label for="announcementClass">
-                        Select Classroom
-                    </label>
-
-                    <select id="announcementClass" required>
-                        <option value="">Select Classroom</option>
-                    </select>
+            <div class="teacher-content-card assignment-list-card">
+                <div class="card-heading">
+                    <div>
+                        <h2>Published Assignments</h2>
+                        <p>Activities assigned to your students.</p>
+                    </div>
                 </div>
 
-                <div class="form-group">
-                    <label for="announcementText">
-                        Announcement
-                    </label>
-
-                    <textarea
-                        id="announcementText"
-                        placeholder="Write your announcement..."
-                        required
-                    ></textarea>
-                </div>
-
-                <button type="submit" class="form-button">
-                    Publish Announcement
-                </button>
-
-            </form>
-
-            <hr style="margin:25px 0; border:0; border-top:1px solid #d9e2ec;">
-
-            <h3>Published Announcements</h3>
-
-            <div id="teacherAnnouncements">
-                <div class="empty-state">
-                    No announcements yet.
+                <div id="teacherAssignments" class="teacher-dynamic-list">
+                    <div class="teacher-empty">
+                        <span>📝</span>
+                        <h3>No assignments yet</h3>
+                        <p>Your published assignments will appear here.</p>
+                    </div>
                 </div>
             </div>
 
@@ -275,21 +427,100 @@
 
 
         <!-- STUDENT SUBMISSIONS -->
-        <section id="submissions" class="dashboard-panel">
+        <section id="submissions" class="teacher-section">
 
-            <h2>📝 Student Submissions</h2>
+            <div class="section-title-row">
+                <div>
+                    <span class="section-eyebrow">STUDENT ASSESSMENT</span>
+                    <h1>Student Work</h1>
+                    <p>Review experiments, grade work and provide feedback.</p>
+                </div>
+            </div>
 
-            <p>
-                Review student experiment observations and conclusions.
-                Award marks and provide feedback.
-            </p>
+            <div class="teacher-content-card">
 
-            <br>
+                <div class="card-heading">
+                    <div>
+                        <h2>Student Submissions</h2>
+                        <p>Review the work submitted by your students.</p>
+                    </div>
+                </div>
 
-            <div id="studentSubmissions">
+                <div id="studentSubmissions" class="teacher-dynamic-list">
+                    <div class="teacher-empty">
+                        <span>📥</span>
+                        <h3>No submissions yet</h3>
+                        <p>Student submissions will appear here.</p>
+                    </div>
+                </div>
 
-                <div class="empty-state">
-                    Student submissions will appear here.
+            </div>
+
+        </section>
+
+
+        <!-- ANNOUNCEMENTS -->
+        <section id="announcements" class="teacher-section">
+
+            <div class="section-title-row">
+                <div>
+                    <span class="section-eyebrow">CLASS COMMUNICATION</span>
+                    <h1>Announcements</h1>
+                    <p>Keep your students informed.</p>
+                </div>
+            </div>
+
+            <div class="teacher-management-grid">
+
+                <div class="teacher-content-card">
+
+                    <h2>Publish Announcement</h2>
+                    <p class="card-description">
+                        Share news, reminders and instructions with your class.
+                    </p>
+
+                    <form id="announcementForm">
+
+                        <div class="teacher-form-group">
+                            <label for="announcementClass">Classroom</label>
+                            <select id="announcementClass" required>
+                                <option value="">Select classroom</option>
+                            </select>
+                        </div>
+
+                        <div class="teacher-form-group">
+                            <label for="announcementText">Message</label>
+                            <textarea
+                                id="announcementText"
+                                rows="6"
+                                placeholder="Write your announcement..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <button type="submit" class="teacher-primary-btn">
+                            Publish Announcement
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="teacher-content-card">
+                    <div class="card-heading">
+                        <div>
+                            <h2>Recent Announcements</h2>
+                            <p>Messages shared with your students.</p>
+                        </div>
+                    </div>
+
+                    <div id="teacherAnnouncements" class="teacher-dynamic-list">
+                        <div class="teacher-empty">
+                            <span>📢</span>
+                            <h3>No announcements</h3>
+                            <p>Your announcements will appear here.</p>
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -298,41 +529,40 @@
 
 
         <!-- REPORTS -->
-        <section id="reports" class="dashboard-panel">
+        <section id="reports" class="teacher-section">
 
-            <h2>📈 Teaching Reports</h2>
+            <div class="section-title-row">
+                <div>
+                    <span class="section-eyebrow">PERFORMANCE OVERVIEW</span>
+                    <h1>Reports</h1>
+                    <p>View classroom and student learning summaries.</p>
+                </div>
+            </div>
 
-            <p>
-                Review classroom activity and student performance.
-            </p>
+            <div class="teacher-content-card">
+                <div class="card-heading">
+                    <div>
+                        <h2>Learning Reports</h2>
+                        <p>Overview of your teaching activities.</p>
+                    </div>
+                </div>
 
-            <br>
-
-            <div id="teacherReports">
-                <div class="empty-state">
-                    Reports will appear when students submit experiments.
+                <div id="teacherReports" class="teacher-dynamic-list">
+                    <div class="teacher-empty">
+                        <span>📊</span>
+                        <h3>Reports will appear here</h3>
+                        <p>As students complete activities, their results will be available.</p>
+                    </div>
                 </div>
             </div>
 
         </section>
 
 
-        <!-- AI TUTOR -->
-        <section class="dashboard-panel">
-
-            <h2>🤖 VPSL AI Teaching Assistant</h2>
-
-            <p>
-                The AI Tutor interface is available to help with
-                science-related questions once connected to its secure
-                AI service.
-            </p>
-
-        </section>
-
-
-        <footer style="text-align:center; padding:25px; color:#627d98;">
-            © 2026 VPSL - Virtual Portable Science Laboratory
+        <!-- FOOTER -->
+        <footer class="teacher-footer">
+            <strong>VPSL Teacher Portal</strong>
+            <p>Supporting science education through virtual laboratories.</p>
         </footer>
 
     </main>
@@ -340,59 +570,111 @@
 </div>
 
 
-<!-- FLOATING AI TUTOR -->
+<!-- MOBILE OVERLAY -->
+<div class="teacher-overlay" id="teacherOverlay"></div>
+
+
+<!-- AI TUTOR -->
 <button
-    class="ai-tutor-button"
-    id="aiTutorButton"
+    type="button"
+    class="ai-float-button"
     onclick="toggleAI()"
     aria-label="Open AI Tutor"
 >
-    🤖 <span>Ask AI Tutor</span>
+    AI
 </button>
 
-
-<!-- AI CHAT WINDOW -->
 <div class="ai-chat" id="aiChat">
 
     <div class="ai-chat-header">
-
         <div>
-            <h3>🤖 VPSL AI Tutor</h3>
-            <small>Science learning assistant</small>
+            <h3>VPSL AI Tutor</h3>
+            <small>Science Learning Assistant</small>
         </div>
 
-        <button onclick="toggleAI()" aria-label="Close AI Tutor">
-            ×
-        </button>
-
+        <button type="button" onclick="toggleAI()">×</button>
     </div>
 
-    <div class="chat-messages" id="chatMessages">
-
-        <div class="bot-message">
-            Hello Teacher! Welcome to VPSL. What science topic would you like help with?
+    <div class="ai-chat-messages" id="chatMessages">
+        <div class="ai-message">
+            Hello! I can help explain science topics and experiment concepts.
         </div>
-
     </div>
 
-    <div class="chat-input">
-
+    <form class="ai-chat-form" onsubmit="sendQuestion(event)">
         <input
             type="text"
             id="aiQuestion"
             placeholder="Ask a science question..."
-            onkeydown="if(event.key==='Enter') sendQuestion()"
+            required
         >
-
-        <button onclick="sendQuestion()">Send</button>
-
-    </div>
+        <button type="submit">Send</button>
+    </form>
 
 </div>
 
 
 <script src="../script.js"></script>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sidebar = document.getElementById("teacherSidebar");
+    const overlay = document.getElementById("teacherOverlay");
+    const toggle = document.getElementById("sidebarToggle");
+
+    if (toggle) {
+        toggle.addEventListener("click", function () {
+            sidebar.classList.toggle("open");
+            overlay.classList.toggle("show");
+        });
+    }
+
+    if (overlay) {
+        overlay.addEventListener("click", function () {
+            sidebar.classList.remove("open");
+            overlay.classList.remove("show");
+        });
+    }
+
+    document.querySelectorAll(".teacher-nav-link").forEach(link => {
+        link.addEventListener("click", function () {
+
+            document.querySelectorAll(".teacher-nav-link")
+                .forEach(item => item.classList.remove("active"));
+
+            this.classList.add("active");
+
+            const section = document.querySelector(this.getAttribute("href"));
+
+            if (section) {
+                const title = section.querySelector("h1");
+
+                document.getElementById("topbarTitle").textContent =
+                    title ? title.textContent : "Teacher Portal";
+            }
+
+            sidebar.classList.remove("open");
+            overlay.classList.remove("show");
+        });
+    });
+
+    const date = document.getElementById("teacherDate");
+
+    if (date) {
+        date.textContent = new Date().toLocaleDateString(
+            "en-GB",
+            {
+                weekday: "short",
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            }
+        );
+    }
+
+});
+</script>
+
 </body>
 </html>
-```
